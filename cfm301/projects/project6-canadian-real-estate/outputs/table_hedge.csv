@@ -1,0 +1,31 @@
+period,asset,mean_nom_%/yr,mean_real_%/yr,corr_m/m,corr_y/y
+full 2005-26,CREA HPI (price only),4.71,2.5,0.32,0.06
+full 2005-26,"CREA HPI (total, +2.5% rent)",7.21,5.0,0.32,0.06
+full 2005-26,"XRE (REIT ETF, total)",6.17,3.96,0.13,0.07
+full 2005-26,T-bill (cash),1.79,-0.43,0.01,
+full 2005-26,"Gold (CAD, GLD)",10.04,7.83,0.01,-0.02
+full 2005-26,RRB (yield = real return),3.28,1.07,,
+pre-GFC 2005-08,CREA HPI (price only),5.55,3.68,0.5,-0.28
+pre-GFC 2005-08,"CREA HPI (total, +2.5% rent)",8.05,6.18,0.5,-0.28
+pre-GFC 2005-08,"XRE (REIT ETF, total)",-3.55,-5.42,0.34,-0.15
+pre-GFC 2005-08,T-bill (cash),3.3,1.43,0.13,
+pre-GFC 2005-08,"Gold (CAD, GLD)",14.95,13.08,0.1,0.27
+pre-GFC 2005-08,RRB (yield = real return),3.7,1.83,,
+post-GFC 2009-19,CREA HPI (price only),5.31,3.62,0.37,-0.19
+post-GFC 2009-19,"CREA HPI (total, +2.5% rent)",7.81,6.12,0.37,-0.19
+post-GFC 2009-19,"XRE (REIT ETF, total)",12.96,11.27,0.04,0.32
+post-GFC 2009-19,T-bill (cash),0.86,-0.83,-0.01,
+post-GFC 2009-19,"Gold (CAD, GLD)",5.3,3.61,0.04,0.43
+post-GFC 2009-19,RRB (yield = real return),2.48,0.79,,
+2020-26,CREA HPI (price only),3.27,0.01,0.29,0.27
+2020-26,"CREA HPI (total, +2.5% rent)",5.77,2.51,0.29,0.27
+2020-26,"XRE (REIT ETF, total)",0.82,-2.43,0.12,-0.15
+2020-26,T-bill (cash),2.4,-0.86,-0.13,
+2020-26,"Gold (CAD, GLD)",14.82,11.57,-0.12,-0.55
+2020-26,RRB (yield = real return),4.32,1.07,,
+surge 2021-23,CREA HPI (price only),5.28,0.56,0.33,0.38
+surge 2021-23,"CREA HPI (total, +2.5% rent)",7.78,3.06,0.33,0.38
+surge 2021-23,"XRE (REIT ETF, total)",3.65,-1.07,0.03,-0.11
+surge 2021-23,T-bill (cash),2.4,-2.32,-0.39,
+surge 2021-23,"Gold (CAD, GLD)",-2.71,-7.42,0.09,-0.53
+surge 2021-23,RRB (yield = real return),5.6,0.88,,

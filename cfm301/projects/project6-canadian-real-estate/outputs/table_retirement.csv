@@ -1,0 +1,5 @@
+option,cash_freed,income_$/yr,note
+Stay put (no action),0,0,housing equity stays locked; heirs keep the house
+"Downsize to 60% home, annuitize freed equity at 6.8%",200000,13600,"income for life, but you move and give up the home"
+"Downsize to 60% home, invest freed equity at 4% rule",200000,8000,keeps the capital; income is not guaranteed for life
+"Reverse mortgage (36% of value), annuitize lump sum at 6.8%",180000,12240,stay in the home; debt compounds at 6.49% and cuts the estate

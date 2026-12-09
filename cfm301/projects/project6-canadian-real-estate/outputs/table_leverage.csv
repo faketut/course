@@ -1,0 +1,6 @@
+case,n,final_house_$,final_equity_$,final_balance_$,lev_CAGR_%/yr,unlev_CAGR_%/yr,lev_vol_%/yr,unlev_vol_%/yr,lev_Sharpe,unlev_Sharpe,max_equity_drawdown_%,first_payment_$/mo
+"20% down, 25y amort, rent 2.5%",261,649900,606731,43169,9.92,7.47,6.42,4.14,1.22,1.29,-19.7,1208
+"5% down + CMHC 4%, 25y amort, rent 2.5%",261,649900,596586,53314,17.53,7.47,18.21,4.14,0.87,1.29,-27.4,1492
+"20% down, rent 1.5%",261,649900,606731,43169,8.02,6.4,6.36,4.14,0.96,1.06,-19.7,1208
+"20% down, rent 3.5%",261,649900,606731,43169,11.85,8.54,6.49,4.14,1.48,1.53,-19.7,1208
+"20% down, UNSMOOTHED prices",261,607524,564355,43169,9.14,7.14,20.95,13.02,0.43,0.46,-43.4,1208
