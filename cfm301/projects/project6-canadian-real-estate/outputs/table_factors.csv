@@ -1,0 +1,7 @@
+y,spec,n,alpha_%/yr,alpha t (NW6),beta_mkt,beta_dy10 (per 1pp),beta_smb,beta_hml,R2,TE_%/yr,IR
+XRE excess,base,261,-1.9,-0.66,0.857,-0.039,,,0.526,11.21,-0.17
+XRE excess,ff,261,-1.33,-0.48,0.814,-0.046,0.102,0.14,0.535,11.1,-0.12
+CREA unsmoothed excess,base,260,1.76,0.59,0.126,0.001,,,0.017,12.77,0.14
+CREA unsmoothed excess,ff,260,1.96,0.64,0.111,-0.005,-0.007,0.134,0.028,12.7,0.15
+CREA reported excess,base,261,2.65,1.55,0.04,0.006,,,0.026,4.18,0.63
+CREA reported excess,ff,261,2.55,1.45,0.048,0.005,-0.049,0.037,0.041,4.15,0.61

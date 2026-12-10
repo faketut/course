@@ -1,0 +1,8 @@
+variation,hedge corr (y/y),unsmoothed vol %/yr,XRE alpha %/yr,levered Sharpe,verdict
+Sample: 2021-23 inflation surge (vs full 2005-26),0.38,,,,hedge corr full-sample 0.06; surge-period value shown
+Index: Toronto CREA (vs national),-0.03,12.84,,,Toronto is more volatile than the national index
+Frequency: quarterly (vs monthly),0.04,,,,quarterly aggregation smooths both series
+Inflation: core CPI ex food+energy (vs headline),-0.1,,,,core is smoother; correlation is the test
+Unsmoothing rho - 0.1,,8.48,,,lower rho -> less unsmoothing -> lower vol
+Unsmoothing rho + 0.1,,28.12,,,higher rho -> more unsmoothing -> higher vol
+Leverage: 5% down (vs 20% down),,,,0.87,min-down Sharpe 0.87 vs base 1.22
