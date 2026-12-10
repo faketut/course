@@ -13,6 +13,20 @@
 
 == 1. Floating-point representation
 
+*Question.* A floating-point system is defined by a base $beta$, a mantissa length $t$, and an exponent range $[L,U]$. A nonzero number has the form
+$
+  x = plus.minus .b_1 b_2 dots.c b_t times beta^e,
+$
+with $b_1 != 0$ and $L <= e <= U$. Consider $(beta,t,L,U)=(10,6,-7,7)$, with truncation.
+#strong[(a)] Let $a$ be the smallest (in absolute value) representable negative number. What is $|a-0|$?
+#strong[(b)] Let $b$ be the second smallest (in absolute value) representable negative number. What is $|a-b|$?
+#strong[(c)] What is the machine epsilon $E$?
+#strong[(d)] If $⊕$ denotes floating-point subtraction, what floating-point number results from $2541.20 ⊕ 1.23714$?
+#strong[(e)] For $x,y in F$, bound the relative error of computing $x+y$.
+#strong[(f)] For real $x,y in RR$, bound the relative error of computing $x+y$. You may assume $x != -y$ and no overflow/underflow.
+
+*Solution.*
+
 The system is $(beta,t,L,U)=(10,6,-7,7)$ with truncation, and
 $
   x = plus.minus .d_1 d_2 d_3 d_4 d_5 d_6 times 10^p,
@@ -66,6 +80,16 @@ $
 
 == 2. A fictitious floating-point system
 
+*Question.* Consider the fictitious system
+$
+  S={plus.minus b_1.b_2b_3 times 2^(plus.minus y): b_2,b_3,y in {0,1}, quad b_1=1 " unless " b_1=b_2=b_3=y=0}.
+$
+Each number is normalized unless it is zero.
+#strong[(a)] Plot the elements of $S$ on the real axis.
+#strong[(b)] How many elements are in $S$? What are $"OFL"$, $"UFL"$, and the machine epsilon?
+
+*Solution.*
+
 #strong[(a)] The positive elements are
 $
   0.5, 0.625, 0.75, 0.875, quad
@@ -88,6 +112,10 @@ The gap from $1$ to the next float $1.25$ is $0.25$.
 
 == 3. Storing distances
 
+*Question.* Using $(beta,t,L,U)=(2,20,-200,200)$, store the Earth–Sun distance $1.5 times 10^8$ km and the Toronto–Waterloo distance $75$ km. What length does the last bit of the mantissa represent in each case?
+
+*Solution.*
+
 For $x=1.5 times 10^8$ km, $2^27 <= x < 2^28$, so the exponent is $27$. With $t=20$,
 $
   "ulp" = 2^(27-(20-1)) = 2^8 = 256 "km".
@@ -100,6 +128,16 @@ $
 = Interpolation
 
 == 1. A cubic with two values and two derivatives at $x_1$
+
+*Question.* #strong[(a)] Show that there is a unique cubic $p_3(x)$ satisfying
+$
+  p_3(x_0)=f(x_0), quad p_3(x_2)=f(x_2), quad
+  p_3'(x_1)=f'(x_1), quad p_3''(x_1)=f''(x_1),
+$
+where $f$ is given and $x_0 != x_2$.
+#strong[(b)] Derive basis functions analogous to the Lagrange basis for $p_3(x)$.
+
+*Solution.*
 
 #strong[(a)] Suppose two cubics $p,q$ satisfy the four conditions. Then $r=p-q$ is a cubic with
 $
@@ -138,6 +176,12 @@ $
 
 == 2. Lagrange basis
 
+*Question.* For Lagrange interpolation with $n$ data points $(x_i,y_i)$, $i=1,...,n$:
+#strong[(a)] What is the degree of each $L_j (x)$?
+#strong[(b)] What is $g(x)=sum_(j=1)^n L_j (x)$? Explain.
+
+*Solution.*
+
 #strong[(a)] Each $L_j (x)$ omits one factor from a product of $n-1$ linear factors, so its degree is $n-1$.
 
 #strong[(b)] For every node $x_k$,
@@ -152,12 +196,30 @@ This is the partition-of-unity property of the Lagrange basis.
 
 == 3. Natural spline of $x^3$
 
+*Question.* Let $S(x)$ be the natural spline interpolant of $x^3$ at $x=-3,-1,1,3$. What is $S(0)$?
+
+*Solution.*
+
 The data and nodes are odd under $x -> -x$. The natural spline is unique and the reflected spline $-S(-x)$ is also a natural spline for the same data. By uniqueness, $S(-x)=-S(x)$, so at $x=0$,
 $
   S(0)=0.
 $
 
 == 4. A piecewise natural spline
+
+*Question.* #strong[(a)] For the natural spline
+$
+  S(x)=cases(
+    a_1+25x+9x^2+x^3 & "for " -3 <= x <= -1,
+    26+a_2x+a_3x^2-x^3 & "for " -1 <= x <= 0,
+    26+19x+a_4x^2+a_5x^3 & "for " 0 <= x <= 3,
+    -163+208x-60x^2+a_6x^3 & "for " 3 <= x <= 4,
+  )
+$
+determine $a_1,...,a_6$.
+#strong[(b)] Compute $S(-3),S(-1),S(0),S(3)$, then construct the cubic Lagrange interpolant through these four values.
+
+*Solution.*
 
 #strong[(a)] Let the four pieces be $S_1,S_2,S_3,S_4$. The natural condition at the right end gives $S_4''(4)=0$, so $a_6=5$.
 
@@ -193,6 +255,15 @@ $
 
 == 5. A quadratic spline
 
+*Question.* For the quadratic spline
+$
+  S_i (x)=a_i (x_(i+1)-x)+b_i (x-x_i)(x-x_(i+1))+c_i (x-x_i),
+  quad x in [x_i,x_(i+1)],
+$
+with $S_i(x_i)=f_i$, $S_i(x_(i+1))=f_(i+1)$, $S'_i(x_(i+1))=S'_(i+1)(x_(i+1))$, and given $S'(x_1)$, determine the equations for $a_i,b_i,c_i$.
+
+*Solution.*
+
 Let $h_i=x_(i+1)-x_i$. Evaluating at the endpoints gives
 $
   a_i=f_i/h_i, quad c_i=f_(i+1)/h_i.
@@ -218,6 +289,18 @@ These $n-1$ equations determine $b_1,...,b_(n-1)$; then $a_i,c_i$ are known from
 
 == 6. Natural versus clamped spline
 
+*Question.* Is there a choice of coefficients making
+$
+  S(x)=cases(
+    x+1 & "for " -2 <= x <= -1,
+    a x^3+b x^2+c x+d & "for " -1 <= x <= 1,
+    x-1 & "for " 1 <= x <= 2
+  )
+$
+a natural cubic spline? What if it is clamped instead?
+
+*Solution.*
+
 Let the middle cubic be $q(x)=a x^3+b x^2+c x+d$. Continuity of $S,S',S''$ at $-1$ and $1$ gives
 $
   q(-1)=q(1)=0, quad q'(-1)=q'(1)=1, quad q''(-1)=q''(1)=0.
@@ -230,18 +313,38 @@ If the spline is clamped instead, the two outer pieces already have slope $1$, s
 
 == 1. Stability versus accuracy
 
+*Question.* True or false: with an unconditionally stable method, one can take arbitrarily large time steps and still achieve a given accuracy.
+
+*Solution.*
+
 False. Unconditional stability only says the numerical solution stays bounded for every $h>0$. Accuracy still requires the local truncation error, which is a positive power of $h$, to be small. Arbitrarily large $h$ generally gives a bounded but inaccurate solution.
 
 == 2. Verification of the first-order system
+
+*Question.* Verify that $Y_1(x)=y(x)$, where
+$
+  Y_1'=Y_2, quad Y_2'=-x^2 Y_1-x Y_2,
+$
+and $y$ satisfies $y''+x y'+x^2 y=0$.
+
+*Solution.*
 
 Take $Y_1=y$ and $Y_2=y'$. Then
 $
   Y_1'=Y_2, quad
   Y_2'=y''=-x y'-x^2 y=-x Y_2-x^2 Y_1,
 $
-using $y''+x y'+x^2y=0$. This is exactly the given system.
+using $y''+x y'+x^2 y=0$. This is exactly the given system.
 
 == 3. Third-order equation to a first-order system
+
+*Question.* Write
+$
+  y'''+sin(t)y''-g(t)y'+g(t)y=f(t)
+$
+as a system of three first-order equations.
+
+*Solution.*
 
 Set
 $
@@ -256,6 +359,13 @@ $
 
 == 4. A coupled system in first-order form
 
+*Question.* State the following system in first-order form:
+$
+  u''+3v'+4u+v=t, quad v''-v'+u+v=cos(t).
+$
+
+*Solution.*
+
 Set
 $
   u_1=u, quad u_2=u', quad v_1=v, quad v_2=v'.
@@ -269,6 +379,14 @@ $
 $
 
 == 5. Forward and Modified Euler
+
+*Question.* Apply Forward Euler and Modified Euler to
+$
+  y'=-5y, quad y(0)=5.
+$
+Give both schemes and the step-size restriction for stability.
+
+*Solution.*
 
 For $y'=-5y$:
 $
@@ -294,6 +412,10 @@ $
 
 == 6. Local truncation error estimate
 
+*Question.* A second-order method has third-order local truncation error. With $h=0.01$, one step gives $y_h=3.269472...$, while two half-steps give $y_(h/2)=3.269374...$. Estimate the local truncation error at $t_(i+1)$.
+
+*Solution.*
+
 Let $L_h$ be the local error of one step of size $h$, and $L_(h/2)$ that of two half-steps. For a second-order method with third-order local truncation error,
 $
   L_h approx C h^3, quad L_(h/2) approx C(h/2)^3=C h^3/8.
@@ -315,6 +437,12 @@ The sign depends on the sign convention for the local error; the magnitude is $1
 = Discrete Fourier Analysis
 
 == 1. Conjugate symmetry
+
+*Question.* Let ${f_n}$ be $N$ real samples with $N$ even.
+#strong[(a)] Show $W^(-n k)+W^(-(N-n) k)=2cos(2pi n k slash N)$.
+#strong[(b)] If $f_n=f_(N-n)$ for $n=1,...,N/2-1$, show that $F_k$ is real.
+
+*Solution.*
 
 #strong[(a)] Since $W^N=1$,
 $
@@ -339,6 +467,17 @@ which is real. The endpoint terms $n=0$ and $n=N/2$ are also real. Hence $F_k$ i
 
 == 2. A square-wave signal
 
+*Question.* For the square signal
+$
+  f_n=cases(
+    0 & "for " 0 <= n < N/4 " or " 3N/4 <= n < N,
+    1 & "for " N/4 <= n < 3N/4,
+  )
+$
+show that $F_(2k)=0$ for $k=1,...,N/2-1$.
+
+*Solution.*
+
 For $k=1,...,N/2-1$,
 $
   F_(2 k)=1/N sum_(n=N/4)^(3 N/4-1) W^(-2 k n).
@@ -351,6 +490,10 @@ But $r^(N/2)=e^(-2pi i k)=1$, and $r!=1$ because $2 k$ is not a multiple of $N$.
 
 == 3. The zero-frequency coefficient
 
+*Question.* Why is $F_0$ always the average of the input samples $f_i$?
+
+*Solution.*
+
 $
   F_0=1/N sum_(n=0)^(N-1) f_n W^0
   =1/N sum_(n=0)^(N-1) f_n,
@@ -359,12 +502,23 @@ which is the average of the data.
 
 == 4. Adding a constant
 
+*Question.* For a constant $c$, find the DFT of $f_0+c,...,f_(N-1)+c$ in terms of the DFT of $f_0,...,f_(N-1)$.
+
+*Solution.*
+
 Let $g_n=f_n+c$. Since the DFT is linear and the DFT of the constant sequence $c$ is $c$ at $k=0$ and $0$ elsewhere,
 $
   G_0=F_0+c, quad G_k=F_k quad (k=1,...,N-1).
 $
 
 == 5. Direct DFT calculations
+
+*Question.* By hand, compute the DFT of
+#strong[(i)] $f=(1,2,2,1)$, $N=4$;
+#strong[(ii)] $f=(1,2,3,2)$, $N=4$.
+Why is the transform real in the second case?
+
+*Solution.*
 
 Using $F_k=1/N sum f_n W^(-n k)$:
 
@@ -407,6 +561,13 @@ This transform is real because $f_n=f_(N-n)$ for $n=1,2$: the sequence is even, 
 
 == 6. Parseval's theorem
 
+*Question.* Prove Parseval's theorem:
+$
+  sum_(k=0)^(N-1)|F_k|^2=1/N sum_(n=0)^(N-1)|f_n|^2.
+$
+
+*Solution.*
+
 $
   sum_(k=0)^(N-1) F_k overline(F_k)
   =1/N^2 sum_(n,m) f_n overline(f_m)
@@ -420,6 +581,10 @@ $
 
 == 7. FFT of two real signals
 
+*Question.* Derive an algorithm that computes the FFT of two real signals using one complex FFT.
+
+*Solution.*
+
 For real sequences $x_n,y_n$, form $z_n=x_n+i y_n$ and compute one complex FFT $Z_k$. Since $x,y$ are real, use conjugate symmetry:
 $
   X_k=(Z_k+overline(Z_(N-k)))/2,
@@ -432,6 +597,10 @@ with indices taken modulo $N$. This costs one complex FFT plus $O(N)$ post-proce
 
 == 1. A norm inequality
 
+*Question.* True or false: for every $n$-vector $x$, $norm(x)_1 >= norm(x)_infinity$.
+
+*Solution.*
+
 True:
 $
   norm(x)_1=sum_i |x_i| >= max_i |x_i|=norm(x)_infinity.
@@ -439,9 +608,17 @@ $
 
 == 2. A zero matrix norm
 
+*Question.* True or false: if $norm(A)=0$, then $A=0$.
+
+*Solution.*
+
 True. If $A!=0$, some column is nonzero, so $A x!=0$ for some $x$, and $norm(A)>=norm(A x)/norm(x)>0$. Hence $norm(A)=0$ implies $A=0$.
 
 == 3. $U L$ decomposition
+
+*Question.* Derive an algorithm for the $U L$ decomposition $A=U L$, assuming no pivoting is needed.
+
+*Solution.*
 
 Let $J$ be the reversal permutation matrix. Compute the standard LU factorization
 $
@@ -459,6 +636,10 @@ Applying the usual LU loops to $J A J$ and then reversing rows and columns gives
 
 == 4. Solving $A^2 x=b$
 
+*Question.* Given an LU factorization of $A$, solve $A^2 x=b$ in $O(n^2)$.
+
+*Solution.*
+
 Solve in two stages:
 $
   A y=b, quad A x=y.
@@ -467,6 +648,10 @@ Each system is solved with the given LU factorization using one forward and one 
 
 == 5. Solving $A^T x=b$
 
+*Question.* Given $A=L U$, solve $A^T x=b$ in $O(n^2)$.
+
+*Solution.*
+
 From $A=L U$,
 $
   A^T=U^T L^T.
@@ -474,6 +659,15 @@ $
 First solve $U^T y=b$ by forward substitution (since $U^T$ is lower triangular), then solve $L^T x=y$ by backward substitution (since $L^T$ is upper triangular). Both are $O(n^2)$.
 
 == 6. Conditioning of the matrices
+
+*Question.* Classify the following as well-conditioned or ill-conditioned:
+$
+  mat(10^10,10^(-10);10^(-10),10^10), quad
+  mat(10^10,10^10;10^10,10^10), quad
+  mat(10^(-10),10^(-10);10^(-10),10^(-10)).
+$
+
+*Solution.*
 
 $
   M_1=mat(10^10,10^(-10);10^(-10),10^10), quad
@@ -485,6 +679,15 @@ $
 + $M_2$ and $M_3$ are singular rank-one matrices, so their condition numbers are infinite; both are ill-conditioned.
 
 == 7. Equivalent definitions of the condition number
+
+*Question.* Show that the two definitions of the condition number are equivalent:
+$
+  kappa(A)=norm(A)_2 norm(A^(-1))_2,
+  quad
+  kappa(A)=(max_x norm(A x)_2 slash norm(x)_2)/(min_x norm(A x)_2 slash norm(x)_2).
+$
+
+*Solution.*
 
 For nonsingular $A$,
 $
@@ -502,6 +705,10 @@ $
 $
 
 == 8. LU of the tridiagonal matrix
+
+*Question.* For the $n times n$ tridiagonal matrix with diagonal $2$ and off-diagonals $-1$, derive the recurrence for the LU factors. Show $u_i$ decreases to a limit and give a better estimate of the limit. What happens to $l_i$?
+
+*Solution.*
 
 For $A$ with diagonal $2$ and off-diagonals $-1$, write $A=L U$ with
 $
@@ -521,6 +728,20 @@ $
 Thus $u_i$ decreases monotonically to $1$, with exact value $1+1/i$, while $l_i$ decreases monotonically to $-1$.
 
 == 9. LU of a tridiagonal sparse matrix
+
+*Question.* For the tridiagonal sparse pattern
+$
+  S_n=mat(
+    "*","*",0,0,0;
+    "*","*","*",0,0;
+    0,"*","*","*",0;
+    0,0,"*","*","*";
+    0,0,0,"*","*"
+  )_(n times n),
+$
+design an LU algorithm that avoids operating on zero entries, present code and the factorization, and give the operation count for factorization and solve.
+
+*Solution.*
 
 The matrix has the tridiagonal pattern
 $
@@ -556,6 +777,14 @@ The factorization introduces no fill outside the three diagonals. Forward/backwa
 = Least Squares Problems
 
 == 1. A $4 times 4$ orthogonal transformation
+
+*Question.* Construct a $4 times 4$ orthogonal matrix $W$ such that
+$
+  W vec(x_1,x_2,x_3,x_4)=vec(alpha,0,0,x_4),
+  quad alpha=sqrt(x_1^2+x_2^2+x_3^2).
+$
+
+*Solution.*
 
 Let $v=(x_1,x_2,x_3)^T$ and $alpha=norm(v)_2$. If $v=0$, take $W=I$. Otherwise define the Householder vector
 $
